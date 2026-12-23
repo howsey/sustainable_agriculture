@@ -1,0 +1,10 @@
+rules_version = '2';
+
+// Aturan keamanan opsional jika juga mengaktifkan sinkronisasi Firebase Firestore.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /sustainability_assessments/{docId} {
+      allow read, create, delete: if true;
+    }
+  }
+}
