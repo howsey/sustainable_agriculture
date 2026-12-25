@@ -74,8 +74,32 @@ services:
     networks:
       - aquascore-net
 
+  caddy:
+    image: caddy:2-alpine
+    container_name: aquascore-caddy
+    restart: unless-stopped
+    profiles:
+      - production
+    depends_on:
+      frontend:
+        condition: service_started
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN:-sustainagri.duckdns.org}
+    volumes:
+      - ./deploy/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - aquascore-net
+
 volumes:
   postgres_data:
+  caddy_data:
+  caddy_config:
 
 networks:
   aquascore-net:

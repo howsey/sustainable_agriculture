@@ -1,0 +1,8 @@
+{$DOMAIN:sustainagri.duckdns.org} {
+    encode gzip
+
+    # Forward all requests to the frontend container (which handles SPA, caching, and /api/ -> backend:4000)
+    reverse_proxy frontend:80 {
+        header_up X-Forwarded-Proto {scheme}
+    }
+}
