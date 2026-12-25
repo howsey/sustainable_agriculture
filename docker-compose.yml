@@ -10,7 +10,7 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-aquascore}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-aquascore_pass}
     ports:
-      - "${POSTGRES_PORT:-5432}:5432"
+      - "${BIND_HOST:-127.0.0.1}:${POSTGRES_PORT:-5432}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -41,7 +41,7 @@ services:
       SMTP_PASS: ${SMTP_PASS:-}
       SMTP_FROM: ${SMTP_FROM:-}
     ports:
-      - "${BACKEND_PORT:-4000}:4000"
+      - "${BIND_HOST:-127.0.0.1}:${BACKEND_PORT:-4000}:4000"
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4000/api/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
       interval: 15s
@@ -70,7 +70,7 @@ services:
       backend:
         condition: service_healthy
     ports:
-      - "${FRONTEND_PORT:-8080}:80"
+      - "${BIND_HOST:-127.0.0.1}:${FRONTEND_PORT:-8080}:80"
     networks:
       - aquascore-net
 
